@@ -16,7 +16,7 @@ Most bad agent runs are not caused by word choice. They come from six missing th
 
 ## Does it help?
 
-Blind test on 14 real prompts, two independent model judges: refined prompts scored about 8/10 against 6.6 for the raw prompt, mainly by catching the correction the user would otherwise have made next and by adding a checkable finish line. A heavier "research then ask 3-4 questions" approach scored 6.1. Details, limits and the tie between v1 and v2 in [EVAL.md](EVAL.md).
+Blind test on 14 real prompts, scored by 9 independent model judges: refined prompts scored 8.6/10 against 6.9 for the raw prompt (all 9 judges, 13 of 14 prompts), mainly by adding a checkable finish line and catching the correction the user would otherwise have made next. A heavier "research, then ask 3-4 questions" approach scored 6.6. Method, limits and the v1/v2 comparison in [EVAL.md](EVAL.md).
 
 ## Install
 
