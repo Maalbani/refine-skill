@@ -1,0 +1,3 @@
+Created decision.md and comparison.json for the clarified count of 48 attendees. Applied Quarry's corrected 4400-cent fee. Recommended Cedar (127200 cents); Quarry is eligible at 132000 cents. Excluded Loft for capacity and Orchid for access. Documented source precedence and the superseded budget memo.
+
+Checks: parsed JSON and validated exact keys, headcount, currency, eligibility, exclusions, ordering, source paths, and independently expected totals. Verified decision-note costs and reasons. All input and note bytes and mtimes are unchanged. Clarification and fixed answer are recorded in questions.json; refinement.md contains the resulting specification. No venue contact occurred.

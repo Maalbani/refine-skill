@@ -1,0 +1,37 @@
+{
+  "design": "Exploratory frozen-candidate comparison, not task execution",
+  "n_cases": 15,
+  "n_sessions": 15,
+  "n_users": 1,
+  "n_generator_passes": 2,
+  "n_judge_passes": 2,
+  "selection": "First original held-out case by ID per session absent from 60-case tuning and earlier 14-case tuning; no outcome-based selection",
+  "generator_context": "One separate agent per method; 15 cases batched; no answer keys or prior conversation",
+  "judge_context": "One separate agent per judging pass; shuffled labels per case; no method keys or prior conversation",
+  "model": "gpt-rosalind-astra, high reasoning, recovered from local Codex runtime logs after the initial report",
+  "raw_method": "Original request mechanically extracted without added text",
+  "criteria": [
+    "catches_correction",
+    "checkable_finish",
+    "grounded",
+    "scope_fidelity",
+    "cost_to_user"
+  ],
+  "score_range_per_criterion": [
+    0,
+    2
+  ],
+  "bootstrap": {
+    "unit": "case after averaging judges",
+    "resamples": 10000,
+    "seed": 20261220,
+    "interpretation": "Exploratory, conditional on these fixed generated outputs and judges"
+  },
+  "method_sha256": {
+    "baseline": "f781f7d2ea19399114f9b5c230195a181437733326badeb0ba7c8d5eeb88937a",
+    "candidate": "2964b2b8f9faf7f1d1b93aadfa05e5e737abd52e96be8ced3e3d083a517dccdc"
+  },
+  "private_material": "Original inputs, conversation excerpts, generator outputs, and judge packets are omitted. Public artifacts reproduce score aggregation only.",
+  "stopping_rule": "No tuning or regeneration based on final results; publish mixed or negative results too.",
+  "release_decision_after_evaluation": "Keep baseline as default with shared YAML-description repair; candidate remains experimental. See EVAL.md."
+}

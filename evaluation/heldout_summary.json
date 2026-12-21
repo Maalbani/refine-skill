@@ -1,0 +1,73 @@
+{
+  "cases": 15,
+  "judges": 2,
+  "assessments": 90,
+  "means": {
+    "raw": {
+      "catches_correction": 1.9,
+      "checkable_finish": 1.2333333333333334,
+      "grounded": 2,
+      "scope_fidelity": 2,
+      "cost_to_user": 2,
+      "total": 9.133333333333333
+    },
+    "baseline": {
+      "catches_correction": 2,
+      "checkable_finish": 2,
+      "grounded": 1.9333333333333333,
+      "scope_fidelity": 1.9,
+      "cost_to_user": 1.5333333333333334,
+      "total": 9.366666666666667
+    },
+    "candidate": {
+      "catches_correction": 1.8333333333333333,
+      "checkable_finish": 1.8333333333333333,
+      "grounded": 1.9333333333333333,
+      "scope_fidelity": 1.8333333333333333,
+      "cost_to_user": 1.6666666666666667,
+      "total": 9.1
+    }
+  },
+  "judge_means": {
+    "j1": {
+      "raw": 8.866666666666667,
+      "baseline": 9.4,
+      "candidate": 8.866666666666667
+    },
+    "j2": {
+      "raw": 9.4,
+      "baseline": 9.333333333333334,
+      "candidate": 9.333333333333334
+    }
+  },
+  "mean_output_words": {
+    "raw": 22.266666666666666,
+    "baseline": 176.33333333333334,
+    "candidate": 134.4
+  },
+  "candidate_comparisons": {
+    "baseline": {
+      "mean_difference": -0.26666666666666666,
+      "better": 3,
+      "worse": 2,
+      "tied": 10,
+      "exploratory_bootstrap_95pct": [
+        -1.0,
+        0.3333333333333333
+      ],
+      "judges_with_higher_candidate_mean": 0
+    },
+    "raw": {
+      "mean_difference": -0.03333333333333333,
+      "better": 9,
+      "worse": 4,
+      "tied": 2,
+      "exploratory_bootstrap_95pct": [
+        -0.9,
+        0.6666666666666666
+      ],
+      "judges_with_higher_candidate_mean": 0
+    }
+  },
+  "interval_note": "Case bootstrap conditional on fixed outputs and judges; exploratory."
+}

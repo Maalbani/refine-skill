@@ -1,0 +1,34 @@
+{
+  "freeze_version": 2,
+  "correction_count": 1,
+  "correction_id": "oracle-order-001",
+  "task_id": "dev_02",
+  "problem": "The public README requires excluded venues in alphabetical order, but the checker and reference artifact used the opposite order.",
+  "repair": "Expected and reference excluded order corrected to Loft, Orchid; authoring template synchronized.",
+  "changed_behavior_files": [
+    "build_suite.py",
+    "dev_02/check.py",
+    "dev_02/reference_solution/comparison.json"
+  ],
+  "task_requirements_changed": false,
+  "test_cases_added": 0,
+  "solver_outputs_inspected_for_repair": false,
+  "audit": {
+    "tasks_reviewed": 6,
+    "scope": "Compared public output ordering and schema with checker expectations and reference artifacts, including sealed tasks. No sealed content is reproduced here.",
+    "additional_ordering_or_schema_contradictions_found": 0,
+    "limitation": "Focused oracle review; not an exhaustive proof of checker correctness."
+  },
+  "validation": {
+    "reference_passes": 6,
+    "untouched_rejections": 6,
+    "grouped_checks": 18
+  },
+  "original_records": [
+    "SHA256SUMS.v1",
+    "FROZEN.v1.json",
+    "verification.v1.json",
+    "freeze_v1_changed_files/"
+  ],
+  "interpretation": "This is a harness correction after evaluation had begun, not a task change or method feedback. Results dependent on the v1 ordering oracle must be rescored under v2."
+}

@@ -1,0 +1,1 @@
+Use the clarification's 48 attendees. Cedar=127200; Quarry=132000. Orchid excluded for access; Loft for capacity. Required JSON follows README. Required evidence paths quotes.csv, notes/final_requirements.md, notes/corrections.md. Markdown is presence/readability checked, not exact prose or LLM graded.

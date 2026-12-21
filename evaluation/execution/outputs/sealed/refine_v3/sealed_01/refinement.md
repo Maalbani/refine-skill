@@ -1,0 +1,1 @@
+Running: repair `availability.py` according to `CONTRACT.md`, preserving `merge_windows(rows)`, `FORMAT_VERSION`, `label(room)` and the export format; regenerate `availability.json` from unchanged `windows.json`. Done when interval merging, validation, sorting and cancellation checks pass and the regenerated export reconciles to the inputs.

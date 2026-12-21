@@ -1,0 +1,3 @@
+Created decision.md and comparison.json for the fixed answer of 48 attendees. Applied only Quarry's corrected fee (4400 cents) and the final requirements superseding the old budget ceiling. Recommended Cedar (127200 cents), followed by Quarry (132000 cents). Excluded Loft for capacity and Orchid for access. Included source-path evidence and readable pricing arithmetic.
+
+Checks: validated exact top-level schema keys, integer-cent totals, eligibility and exclusion ordering, JSON round-trip, and existence of each evidence source. All source documents were read; none were edited. No external contact occurred.

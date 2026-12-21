@@ -1,0 +1,8 @@
+sku,status,quantity
+ A7 , Shipped ,5
+A7,returned,2
+B2,returned,2
+C9,shipped,1
+C9,returned,1
+,cancelled,invalid
+Z0,cancelled,7

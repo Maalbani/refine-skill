@@ -1,0 +1,1 @@
+Running: implement `bundle.py` to satisfy `BUILD.md` and refresh the generated language bundles and index from the catalog. Done when the exact text and Unicode counts match the rules, stale generated files are removed, unrelated files remain unchanged, reruns are deterministic, and missing enabled snippets or duplicate enabled positions fail before outputs change.

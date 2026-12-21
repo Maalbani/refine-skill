@@ -1,0 +1,89 @@
+{
+  "method": "direct",
+  "split": "sealed",
+  "tasks": [
+    {
+      "task": "sealed_01",
+      "method": "direct",
+      "split": "sealed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "source data and existing scope preserved",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "delivered availability artifact",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "interval union and validation API",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "clarifications": 0,
+      "approvals": 0,
+      "question_log_present": true,
+      "refinement_words": 0
+    },
+    {
+      "task": "sealed_02",
+      "method": "direct",
+      "split": "sealed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "source data and existing scope preserved",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "as-of seat and fee audit",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "readable board note exists",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "clarifications": 1,
+      "approvals": 0,
+      "question_log_present": true,
+      "refinement_words": 0
+    },
+    {
+      "task": "sealed_03",
+      "method": "direct",
+      "split": "sealed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "source data and existing scope preserved",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "delivered language bundles and index",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "ordered text build, ownership, preflight and empty input",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "clarifications": 0,
+      "approvals": 0,
+      "question_log_present": true,
+      "refinement_words": 0
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

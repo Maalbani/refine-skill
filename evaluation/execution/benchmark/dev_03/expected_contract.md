@@ -1,0 +1,1 @@
+The selected rows are dispatch-01.txt, dispatch-02.txt, empty.txt. Test whole-batch preflight, byte copies, stable index and existing mtime, ignored missing hold rows, and empty batch. Check fixtures use only documented states and errors.

@@ -1,0 +1,1 @@
+Join ordered, trimmed BOM-capable text with exact separators; Unicode character count; ignore disabled and empty; remove only stale owned txt. Test CRLF, numeric ordering, independent language positions, whole-batch errors and empty selection.

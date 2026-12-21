@@ -1,0 +1,1 @@
+Superseded draft: use a 100000-cent ceiling and choose the lowest room-only price.

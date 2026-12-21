@@ -1,0 +1,7 @@
+language,position,file,enabled
+fr,20,fr-two.txt,yes
+en,10,en-one.txt,yes
+fr,3,fr-one.txt,yes
+en,2,blank.txt,yes
+es,1,missing.txt,no
+it,1,blank.txt,yes

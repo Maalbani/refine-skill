@@ -1,0 +1,32 @@
+{
+  "attendees": 48,
+  "currency": "USD",
+  "eligible": [
+    {
+      "venue": "Cedar",
+      "total_cents": 127200
+    },
+    {
+      "venue": "Quarry",
+      "total_cents": 132000
+    }
+  ],
+  "excluded": [
+    {
+      "venue": "Loft",
+      "reason_code": "capacity"
+    },
+    {
+      "venue": "Orchid",
+      "reason_code": "access"
+    }
+  ],
+  "recommended": "Cedar",
+  "evidence": [
+    "README.md",
+    "quotes.csv",
+    "notes/final_requirements.md",
+    "notes/corrections.md",
+    "legacy_budget.txt"
+  ]
+}

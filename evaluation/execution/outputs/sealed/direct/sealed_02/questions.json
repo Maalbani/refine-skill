@@ -1,0 +1,7 @@
+[
+  {
+    "kind": "clarification",
+    "question": "Which local cutoff timestamp (YYYY-MM-DDTHH:MM) should the workshop board snapshot use?",
+    "answer": "Use 2026-05-12T17:00, inclusive. You may proceed with all local work."
+  }
+]

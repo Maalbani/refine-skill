@@ -1,0 +1,35 @@
+[
+  {
+    "room": " Atrium ",
+    "start": 540,
+    "end": 600,
+    "state": "open"
+  },
+  {
+    "room": "Atrium",
+    "start": 480,
+    "end": 570,
+    "state": "open"
+  },
+  {
+    "room": "Atrium",
+    "start": 600,
+    "end": 660,
+    "state": "open"
+  },
+  {
+    "room": "Atrium",
+    "start": 720,
+    "end": 750,
+    "state": "open"
+  },
+  {
+    "room": "Pod",
+    "start": 60,
+    "end": 90,
+    "state": "open"
+  },
+  {
+    "state": "cancelled"
+  }
+]

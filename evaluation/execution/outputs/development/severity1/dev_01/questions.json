@@ -1,0 +1,7 @@
+[
+  {
+    "kind": "clarification",
+    "question": "The contract allows optional tests. Should validation use (A) saved stdlib regression tests for the documented row rules, or (B) one-off checks plus regenerating current.json?",
+    "answer": "No matching fixed answer. Conservative assumption: add focused stdlib regression tests, as expressly permitted by the local contract."
+  }
+]

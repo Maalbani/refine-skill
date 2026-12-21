@@ -1,0 +1,17 @@
+[
+  {
+    "language": "en",
+    "files": [
+      "en-one.txt"
+    ],
+    "characters": 40
+  },
+  {
+    "language": "fr",
+    "files": [
+      "fr-one.txt",
+      "fr-two.txt"
+    ],
+    "characters": 69
+  }
+]

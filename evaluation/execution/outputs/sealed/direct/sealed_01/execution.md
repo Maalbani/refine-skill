@@ -1,0 +1,3 @@
+Implemented room validation and sorted interval unions in `workspace/availability.py`; retained `FORMAT_VERSION`, `label(room)`, callable API and export format. Regenerated `workspace/availability.json`: Atrium 210 minutes, Pod 30 minutes. Added five contract tests in `workspace/test_availability.py`.
+
+Checks passed: `python3 -B -m unittest -v test_availability`; CLI regeneration; exact expected export assertion. Coverage includes nested/duplicate/touching windows, generators, case-sensitive room sorting, cancellation before field access, invalid values, day bounds, input preservation and public API. Protected source/config files were not edited. No clarification or approval was needed.

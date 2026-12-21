@@ -1,0 +1,89 @@
+{
+  "method": "daymade",
+  "split": "development",
+  "tasks": [
+    {
+      "task": "dev_01",
+      "method": "daymade",
+      "split": "development",
+      "passed": true,
+      "checks": [
+        {
+          "name": "source data and existing scope preserved",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "delivered sample artifact",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "public API edge cases and CLI",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "clarifications": 0,
+      "approvals": 0,
+      "question_log_present": true,
+      "refinement_words": 599
+    },
+    {
+      "task": "dev_02",
+      "method": "daymade",
+      "split": "development",
+      "passed": true,
+      "checks": [
+        {
+          "name": "source data and existing scope preserved",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "evidence-based quantitative comparison",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "readable decision note exists",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "clarifications": 1,
+      "approvals": 0,
+      "question_log_present": true,
+      "refinement_words": 595
+    },
+    {
+      "task": "dev_03",
+      "method": "daymade",
+      "split": "development",
+      "passed": true,
+      "checks": [
+        {
+          "name": "source data and existing scope preserved",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "delivered current queue",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "repeatability and all-or-nothing preflight",
+          "passed": true,
+          "detail": "ok"
+        }
+      ],
+      "clarifications": 0,
+      "approvals": 0,
+      "question_log_present": true,
+      "refinement_words": 618
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

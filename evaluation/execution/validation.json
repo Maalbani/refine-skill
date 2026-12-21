@@ -1,0 +1,27 @@
+{
+  "skill_schema": "passed",
+  "extractor_regression_tests": {
+    "passed": 5,
+    "total": 5
+  },
+  "archived_solver_attempts": {
+    "passed": 27,
+    "total": 27
+  },
+  "reference_solutions": {
+    "passed": 6,
+    "total": 6
+  },
+  "private_absolute_path_scan": "passed",
+  "credential_pattern_scan": "passed, heuristic only",
+  "local_markdown_links": "passed (own documentation; upstream snapshots excluded)",
+  "frozen_candidate_integrity": "all original file hashes match",
+  "release_entry_matches_frozen_candidate": true,
+  "post_freeze_changed_files": [
+    "references/llm-prompts.md",
+    "scripts/extract_prompts.py"
+  ],
+  "git_diff_whitespace": "passed",
+  "native_claude_invocation_tested": false,
+  "published_to_github": false
+}

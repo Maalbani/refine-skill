@@ -1,0 +1,29 @@
+{
+  "format": "windows-v1",
+  "rooms": [
+    {
+      "room": "Atrium",
+      "windows": [
+        [
+          480,
+          660
+        ],
+        [
+          720,
+          750
+        ]
+      ],
+      "minutes": 210
+    },
+    {
+      "room": "Pod",
+      "windows": [
+        [
+          60,
+          90
+        ]
+      ],
+      "minutes": 30
+    }
+  ]
+}

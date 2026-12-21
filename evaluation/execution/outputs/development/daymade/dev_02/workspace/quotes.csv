@@ -1,0 +1,5 @@
+venue,seats,step_free,room_cents,catering_per_person_cents,mandatory_fee_cents
+Cedar,60,yes,60000,1400,0
+Orchid,70,no,45000,1000,5000
+Quarry,50,yes,70000,1200,2000
+Loft,44,yes,30000,900,0

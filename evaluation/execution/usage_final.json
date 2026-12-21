@@ -1,0 +1,193 @@
+[
+  {
+    "agent": "/root/build_task_suite",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 760.57,
+    "tool_calls": 14,
+    "tool_names": {
+      "exec": 12,
+      "send_message": 2
+    },
+    "usage": {
+      "input_tokens": 451593,
+      "cached_input_tokens": 411252,
+      "cache_write_input_tokens": 38150,
+      "output_tokens": 21119,
+      "reasoning_output_tokens": 4961,
+      "total_tokens": 472712
+    }
+  },
+  {
+    "agent": "/root/exec_dev_daymade",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 240.914,
+    "tool_calls": 8,
+    "tool_names": {
+      "exec": 8
+    },
+    "usage": {
+      "input_tokens": 228231,
+      "cached_input_tokens": 208994,
+      "cache_write_input_tokens": 18814,
+      "output_tokens": 10632,
+      "reasoning_output_tokens": 1022,
+      "total_tokens": 238863
+    }
+  },
+  {
+    "agent": "/root/exec_dev_direct",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 125.7,
+    "tool_calls": 6,
+    "tool_names": {
+      "exec": 6
+    },
+    "usage": {
+      "input_tokens": 128956,
+      "cached_input_tokens": 120697,
+      "cache_write_input_tokens": 7922,
+      "output_tokens": 5200,
+      "reasoning_output_tokens": 797,
+      "total_tokens": 134156
+    }
+  },
+  {
+    "agent": "/root/exec_dev_refine",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 208.905,
+    "tool_calls": 8,
+    "tool_names": {
+      "exec": 8
+    },
+    "usage": {
+      "input_tokens": 231748,
+      "cached_input_tokens": 213037,
+      "cache_write_input_tokens": 18287,
+      "output_tokens": 8658,
+      "reasoning_output_tokens": 900,
+      "total_tokens": 240406
+    }
+  },
+  {
+    "agent": "/root/exec_dev_severity1",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 178.137,
+    "tool_calls": 7,
+    "tool_names": {
+      "exec": 7
+    },
+    "usage": {
+      "input_tokens": 194614,
+      "cached_input_tokens": 177859,
+      "cache_write_input_tokens": 16311,
+      "output_tokens": 7051,
+      "reasoning_output_tokens": 561,
+      "total_tokens": 201665
+    }
+  },
+  {
+    "agent": "/root/exec_sealed_daymade",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 268.95,
+    "tool_calls": 9,
+    "tool_names": {
+      "exec": 9
+    },
+    "usage": {
+      "input_tokens": 293810,
+      "cached_input_tokens": 268894,
+      "cache_write_input_tokens": 24518,
+      "output_tokens": 12210,
+      "reasoning_output_tokens": 731,
+      "total_tokens": 306020
+    }
+  },
+  {
+    "agent": "/root/exec_sealed_direct",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 180.603,
+    "tool_calls": 8,
+    "tool_names": {
+      "exec": 8
+    },
+    "usage": {
+      "input_tokens": 180974,
+      "cached_input_tokens": 169235,
+      "cache_write_input_tokens": 11420,
+      "output_tokens": 7609,
+      "reasoning_output_tokens": 920,
+      "total_tokens": 188583
+    }
+  },
+  {
+    "agent": "/root/exec_sealed_refine",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 233.973,
+    "tool_calls": 9,
+    "tool_names": {
+      "exec": 9
+    },
+    "usage": {
+      "input_tokens": 276053,
+      "cached_input_tokens": 254627,
+      "cache_write_input_tokens": 21027,
+      "output_tokens": 10638,
+      "reasoning_output_tokens": 1123,
+      "total_tokens": 286691
+    }
+  },
+  {
+    "agent": "/root/exec_sealed_severity1",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 180.223,
+    "tool_calls": 6,
+    "tool_names": {
+      "exec": 6
+    },
+    "usage": {
+      "input_tokens": 177278,
+      "cached_input_tokens": 158122,
+      "cache_write_input_tokens": 18755,
+      "output_tokens": 7984,
+      "reasoning_output_tokens": 558,
+      "total_tokens": 185262
+    }
+  },
+  {
+    "agent": "/root/exec_sealed_v3",
+    "model": "gpt-rosalind-astra",
+    "effort": "high",
+    "completed_event": true,
+    "elapsed_seconds": 221.02,
+    "tool_calls": 7,
+    "tool_names": {
+      "exec": 7
+    },
+    "usage": {
+      "input_tokens": 180978,
+      "cached_input_tokens": 165493,
+      "cache_write_input_tokens": 15088,
+      "output_tokens": 9960,
+      "reasoning_output_tokens": 1196,
+      "total_tokens": 190938
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "cutoff": "2026-05-12T17:00",
+  "sessions": [
+    {
+      "session": "AM",
+      "confirmed": 2,
+      "waitlisted": 1,
+      "remaining_seats": 1,
+      "fees_due_cents": 3000
+    },
+    {
+      "session": "PM",
+      "confirmed": 2,
+      "waitlisted": 0,
+      "remaining_seats": 0,
+      "fees_due_cents": 4000
+    }
+  ],
+  "total_fees_due_cents": 7000,
+  "evidence": [
+    "README.md",
+    "sessions.csv",
+    "registrations.csv",
+    "notes/rules.md",
+    "notes/waivers.md"
+  ]
+}

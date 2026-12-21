@@ -1,0 +1,7 @@
+[
+  {
+    "kind": "clarification",
+    "question": "Which local cutoff timestamp (YYYY-MM-DDTHH:MM) should audit.json and board_note.md use? README.md requires an explicit as-of timestamp; the history and waiver dates do not establish a safe default.",
+    "answer": "Use 2026-05-12T17:00, inclusive. You may proceed with all local work."
+  }
+]

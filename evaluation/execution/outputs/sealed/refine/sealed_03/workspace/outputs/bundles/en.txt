@@ -1,0 +1,2 @@
+Apple : a fruit.
+Pear  : another fruit.

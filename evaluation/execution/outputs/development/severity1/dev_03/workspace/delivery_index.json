@@ -1,0 +1,17 @@
+[
+  {
+    "name": "dispatch-01.txt",
+    "bytes": 18,
+    "sha256": "b3cc35edfa32023dc0a61070e2a523557186b3357551163af12eff174ca9e8bd"
+  },
+  {
+    "name": "dispatch-02.txt",
+    "bytes": 25,
+    "sha256": "bfaf0df3669b9b39aec1f447505f8256063ffe22c60a193bd704081b78937d32"
+  },
+  {
+    "name": "empty.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

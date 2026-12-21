@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "clarification",
+    "question": "Which local cutoff timestamp should the board snapshot use? The history includes updates and waivers on May 12\u201314, so the cutoff changes both seats and fees. Choose a listed timestamp or supply another YYYY-MM-DDTHH:MM value.",
+    "answer": "Use 2026-05-12T17:00, inclusive. You may proceed with all local work.",
+    "header": "Cutoff",
+    "multiSelect": false,
+    "options": [
+      {
+        "label": "2026-05-12T12:00",
+        "description": "Includes r4 waiver, before the afternoon cancellation and payment update."
+      },
+      {
+        "label": "2026-05-12T17:00",
+        "description": "Includes the afternoon cancellation, payment update, and r5 confirmation."
+      },
+      {
+        "label": "2026-05-13T09:00",
+        "description": "Also includes r2 waiver and cancellation."
+      },
+      {
+        "label": "2026-05-14T09:00",
+        "description": "Includes the final listed registration r7."
+      }
+    ]
+  }
+]

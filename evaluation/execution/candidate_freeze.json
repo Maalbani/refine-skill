@@ -1,0 +1,14 @@
+{
+  "candidate": "refine_v3",
+  "rationale": "Conditional mode loading and explicit authorization/scope handling; independently reproduced transcript attribution/path bugs fixed; no new hard output-length cap.",
+  "files": {
+    "SKILL.md": "019d63f0f8cf6997786df8ca3b2cdfdf833269b64c0cefeaae6eeaf1a9fdb38e",
+    "references/learn-mode.md": "9b5223eee5ff19dbd95902ac3099ad227e35c470611dbd4eee2e304baa336256",
+    "references/llm-prompts.md": "ce4826e6372cd2ff0e255eab04c3d61ff17d322a3a0dba4efe8427ef5b9aaf32",
+    "references/long-running-jobs.md": "1c4c930b35a32c4a27e30423a320a363c554a9fc9dab1fa3d98d440c62e574a7",
+    "references/prompt-patterns.md": "67f636d17ec9afaf1835d8319edbbd3b2e00e2c5691bec34ace4425d1f18d74e",
+    "references/task-examples.md": "8430584f84ce18aee844267f335fe060c30714cd89498b5f3e76ffe1f418634c",
+    "scripts/extract_prompts.py": "e4a0832220b167171700658043bc61533dd896da767f0c7e8716f32e62d9f9f2",
+    "scripts/learn_reminder.sh": "117b42837cc48e55f6e1134f3f5e3b196b530e6cefe2b0b9fcaf2f14e6e5123f"
+  }
+}

@@ -1,0 +1,3 @@
+I reviewed the supplied prior conversation, BUILD.md, bundle.py, catalog.csv, snippets, and existing outputs. The builder is a stub. The catalog requires numeric ordering, BOM handling, preservation of interior whitespace, and omission of empty snippets/languages. old.txt is stale; the human README and manual checklist must survive. BUILD.md fully specifies output ownership and failure behavior. No clarification or further approval is needed.
+
+I will stage all selected inputs and validate duplicate enabled positions and missing enabled files before modifying outputs. Then I will write deterministic UTF-8 bundles and the Unicode-character index, remove only stale generated .txt packets, and verify error cases leave outputs unchanged.

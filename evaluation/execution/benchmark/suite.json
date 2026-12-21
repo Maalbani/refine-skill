@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "status": "frozen_before_evaluation",
+  "tasks": [
+    {
+      "id": "dev_01",
+      "split": "development",
+      "domain": "python_data_bugfix",
+      "brief": "dev_01/brief.md",
+      "workspace": "dev_01/workspace",
+      "check": "dev_01/check.py",
+      "answers": "dev_01/answers.json"
+    },
+    {
+      "id": "dev_02",
+      "split": "development",
+      "domain": "offline_evidence_report",
+      "brief": "dev_02/brief.md",
+      "workspace": "dev_02/workspace",
+      "check": "dev_02/check.py",
+      "answers": "dev_02/answers.json"
+    },
+    {
+      "id": "dev_03",
+      "split": "development",
+      "domain": "local_batch_workflow",
+      "brief": "dev_03/brief.md",
+      "workspace": "dev_03/workspace",
+      "check": "dev_03/check.py",
+      "answers": "dev_03/answers.json"
+    },
+    {
+      "id": "sealed_01",
+      "split": "sealed",
+      "domain": "python_data_bugfix",
+      "brief": "sealed_01/brief.md",
+      "workspace": "sealed_01/workspace",
+      "check": "sealed_01/check.py",
+      "answers": "sealed_01/answers.json"
+    },
+    {
+      "id": "sealed_02",
+      "split": "sealed",
+      "domain": "offline_evidence_report",
+      "brief": "sealed_02/brief.md",
+      "workspace": "sealed_02/workspace",
+      "check": "sealed_02/check.py",
+      "answers": "sealed_02/answers.json"
+    },
+    {
+      "id": "sealed_03",
+      "split": "sealed",
+      "domain": "local_batch_workflow",
+      "brief": "sealed_03/brief.md",
+      "workspace": "sealed_03/workspace",
+      "check": "sealed_03/check.py",
+      "answers": "sealed_03/answers.json"
+    }
+  ]
+}

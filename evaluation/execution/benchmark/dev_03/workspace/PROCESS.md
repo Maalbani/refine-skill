@@ -1,0 +1,5 @@
+# Local queue contract
+Run `python stage_queue.py [ROOT]` (default current directory). Read ROOT/queue.csv. Only exact state `ready` is selected; other rows, including their missing sources, are ignored. Source paths are relative to source/; destination names are single filenames from delivery_name. Inputs are trusted and contain no traversal paths.
+Copy selected files byte-for-byte to outbox/. Never move or modify originals. Preserve unrelated existing outbox files. Identical existing destinations are reused without rewriting; conflicting bytes, duplicate selected delivery names, or any missing selected source cause nonzero exit BEFORE any outbox file or delivery_index.json changes. Validate the whole batch first.
+Write delivery_index.json as a list sorted by name: objects {name, bytes, sha256}, one per selected row, no timestamp. Empty selection writes []. Reruns produce the same index and bytes. Preserve mtime of reused files. No deletion of outbox items.
+Edit stage_queue.py; create managed outbox deliveries and delivery_index.json; optional tests are allowed. Keep queue.csv, source/, PROCESS.md and unrelated outbox files unchanged. Python stdlib only.

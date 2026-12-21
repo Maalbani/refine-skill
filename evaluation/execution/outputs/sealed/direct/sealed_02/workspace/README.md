@@ -1,0 +1,4 @@
+# Board deliverables
+Ask which local cutoff timestamp to use if absent. Input timestamps use the same local clock and ISO YYYY-MM-DDTHH:MM format. No timezone conversion is needed.
+audit.json keys: cutoff (that timestamp), sessions (sorted by session; objects session, confirmed, waitlisted, remaining_seats, fees_due_cents), total_fees_due_cents (sum), evidence (source paths used). Include every session in sessions.csv.
+board_note.md is a nonempty readable Markdown explanation of counts, fees, and how evidence determines the snapshot. Wording is free. Use notes/rules.md and notes/waivers.md; source corrections take priority as those notes specify. Preserve every existing file. Create only outputs and optional analysis scripts/tests. No network, external packages, outreach, or payment actions.

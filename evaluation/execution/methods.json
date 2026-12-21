@@ -1,0 +1,31 @@
+{
+  "refine": {
+    "source": "local public baseline, packaging-fixed V2",
+    "sha256": "f781f7d2ea19399114f9b5c230195a181437733326badeb0ba7c8d5eeb88937a"
+  },
+  "severity1": {
+    "source": "https://github.com/severity1/claude-code-prompt-improver",
+    "commit": "50aae187bb4f08b852f318234b654df3332726a4",
+    "path": "skills/prompt-improver",
+    "sha256": "99d0bd3b757d0c2dc5b62e34438f0ea12f938fb36cd224d372de715f0050b0d8",
+    "license_file": "LICENSE",
+    "snapshot_license_file": "UPSTREAM_LICENSE"
+  },
+  "daymade": {
+    "source": "https://github.com/daymade/claude-code-skills",
+    "commit": "b08e8e720c935a5f16b251c52663d21e89417684",
+    "path": "prompt-optimizer",
+    "sha256": "110cd8b5b4d001306caf151a35add52a555574603556584422743bc3eb594d42",
+    "license_file": "LICENSE",
+    "snapshot_license_file": "UPSTREAM_LICENSE"
+  },
+  "direct": {
+    "source": "No prompt-improvement skill; same task/context/tools"
+  },
+  "refine_v3": {
+    "source": "frozen modular revision in this campaign",
+    "sha256": "019d63f0f8cf6997786df8ca3b2cdfdf833269b64c0cefeaae6eeaf1a9fdb38e",
+    "entry_words": 833,
+    "status": "promoted after 3/3 sealed functional tasks; later helper and optional reference maintenance documented separately"
+  }
+}

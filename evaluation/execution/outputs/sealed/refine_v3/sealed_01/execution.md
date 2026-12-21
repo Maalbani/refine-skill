@@ -1,0 +1,3 @@
+Completed: repaired validation and union merging in `workspace/availability.py`, preserving its public API and export schema; generated `workspace/availability.json`. Atrium has 210 minutes and Pod has 30.
+
+Checks: all 4 unittest cases passed, including 100 interval sets checked against an independent minute-set oracle, invalid open rows, touching/nested/duplicate intervals, generator input, ordering, cancellation and API stability. Actual generated JSON matched explicit expected results. Original source/config files passed SHA-256 preservation checks. No clarification or approval questions were needed.

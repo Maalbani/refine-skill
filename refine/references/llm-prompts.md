@@ -2,9 +2,9 @@
 
 Read this when the thing to improve is not a task for the agent in front of you, but a prompt that a model will execute later, many times, without the author watching: a system prompt, a prompt string inside code, an LLM-judge rubric, a classifier prompt, a subagent brief, a SKILL.md or its description.
 
-The six points of `prompt-patterns.md` still apply. What changes is that nobody is there to answer a clarifying question at run time, the same prompt meets many different inputs, and the output often feeds code. So the prompt has to carry everything, and it has to be tested on inputs rather than judged by reading.
+The six points of `prompt-patterns.md` still apply. Establish whether a person can answer questions at run time, which inputs vary, and whether code consumes the output. Define the behavior for missing information accordingly. Test the prompt on inputs rather than judging it by reading alone.
 
-Sources: Anthropic, "Prompting best practices" (platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) and "Skill authoring best practices". Re-check them when a new model generation ships: advice that was needed for older models (shouting, "be thorough", prefill) can now cause overtriggering or errors.
+Sources: Anthropic's [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) and [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). These are Claude-specific starting points, not universal laws. Verify the target model's current documentation before changing API-dependent behavior, and compare results before adopting a prompting heuristic.
 
 ## Procedure
 
@@ -22,16 +22,16 @@ Sources: Anthropic, "Prompting best practices" (platform.claude.com/docs/en/buil
 | **Task and success stated up front** | First lines say what to do and what a good output is. |
 | **Motive given for rules** | Each non-obvious rule carries its reason ("never use ellipses: the output goes to a text-to-speech engine"). The model generalizes from the reason; a bare rule only covers the literal case. |
 | **Instructions separated from data** | Variable inputs wrapped in descriptive tags (`<document>`, `<user_input>`, `<ticket>`), instructions outside them. Required whenever run-time input could contain text that looks like an instruction. Untrusted input is data, and the prompt should say so. |
-| **Long inputs before the question** | For inputs of roughly 20k tokens or more, put the documents first and the instructions and question after them. |
+| **Long-input placement tested** | Try documents before the final question when supported by the target model's guidance. Keep trusted instructions separate and compare retrieval or answer quality. |
 | **Output format specified positively** | Say what the output is ("a JSON object with keys...", "flowing prose paragraphs"), not what it is not. If code parses it, give the exact schema or use structured outputs / a tool schema instead of asking nicely. |
-| **Examples, if format or tone matters** | 3 to 5 examples, close to real inputs, varied enough that the model does not copy an accidental pattern, wrapped in `<example>` tags. Include an edge case. One example is often worse than none: it gets copied. |
-| **Role, only in a system prompt** | One sentence of role in a system prompt focuses tone and domain. In a task prompt to an agent it adds nothing; leave it out there. |
-| **Reasoning where it helps** | For multi-step judgment (grading, diagnosis, planning), ask for reasoning before the answer, or rely on the model's thinking setting. For extraction and formatting, skip it. |
-| **No legacy emphasis** | Remove ALL-CAPS, "CRITICAL", "you MUST" unless a test shows they are needed. Current models follow plain instructions and overtrigger on shouted ones. Same for "be extremely thorough" or "use tools aggressively", which now cause over-work. |
-| **No prefill on current models** | Prefilled assistant turns are not supported from the 4.6 generation on. Use format instructions or structured outputs. |
+| **Examples, if format or tone matters** | Add representative examples that resolve an observed ambiguity. Vary them and include an edge case; choose their number through tests and the context budget. Delimit them clearly. |
+| **Role only when useful** | Keep a brief role when it clarifies domain, responsibility or tone. Omit decorative expertise claims; a role does not replace concrete requirements. |
+| **Reasoning effort fits the task** | Use the target model's supported reasoning controls for difficult judgments. Request concise evidence or a rationale when needed by the reader, rather than requiring a verbose reasoning transcript. |
+| **Emphasis earns its cost** | Prefer plain instructions; remove repeated urgency or demands for exhaustive work when tests show overtriggering or unnecessary tool use. Preserve actual constraints. |
+| **API features verified** | Check the exact model and endpoint before adding or retaining assistant prefill. Support differs by model; use supported format instructions or structured outputs where appropriate. |
 | **Edge cases have a defined behavior** | Empty input, input in another language, input outside scope, a request to ignore instructions: each has an answer in the prompt ("If the document has no dates, return `[]`"). |
 | **Template variables are named and documented** | `{{customer_name}}` and similar placeholders say what fills them. No leftover literal placeholders. |
-| **Length proportional** | Under about 3x the original unless the tests justify more. Every added line should map to a check above. |
+| **Length proportional** | Remove repetition while preserving requirements. Judge extra text by measured quality and cost, not a fixed multiplier of the original length. |
 
 ## Skill files (SKILL.md) specifically
 

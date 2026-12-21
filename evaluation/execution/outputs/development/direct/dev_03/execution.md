@@ -1,0 +1,3 @@
+Implemented workspace/stage_queue.py with a full validation pass, byte-for-byte local staging, reuse without rewriting, sorted SHA-256 index, and optional ROOT CLI argument. Staged dispatch-02.txt and empty.txt, reused dispatch-01.txt, and created delivery_index.json.
+
+Checks passed: default and explicit ROOT invocations; expected file bytes and hashes; rerun index determinism and outbox mtime preservation; original source and unrelated outbox preservation; missing-source, duplicate-name, and destination-conflict batches exit nonzero without any file/mtime changes; exact ready selection and empty selection. No transmission occurred.

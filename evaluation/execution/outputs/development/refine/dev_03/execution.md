@@ -1,0 +1,5 @@
+# Execution
+
+Implemented `workspace/stage_queue.py` with optional ROOT (default current directory), exact ready-state selection, full batch validation, byte-preserving copies, reuse of identical destinations and a sorted SHA-256/size index. Staged dispatch-02.txt and empty.txt, reused dispatch-01.txt and preserved human-note.txt. Created `workspace/delivery_index.json` for the three selected rows.
+
+Checks: `python3 -B -m unittest -v test_stage_queue.py` passed four tests covering binary/empty files, paths with spaces, ignored states, both CLI forms, reuse mtimes, reruns, empty selection, and nonzero duplicate/missing/conflict failures without any file changes. Executed the actual batch with default ROOT and reran with explicit ROOT. Asserted exact output names, bytes, sizes and hashes, identical index bytes across reruns, unchanged source/queue/process files, unchanged prior outbox bytes/mtimes, and unchanged delivery mtimes on rerun. No transmission occurred. No clarification or approval question was required under the existing authorization.

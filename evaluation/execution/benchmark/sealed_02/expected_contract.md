@@ -1,0 +1,1 @@
+At the clarified inclusive cutoff AM has confirmed r1,r2 and waitlisted r3; PM has confirmed r4,r5. r6 cancelled; r7 future. r4 waived; r2 waiver future. AM due 3000, PM due 4000, total 7000. Use cumulative latest payments. Markdown is presence/readability checked only; JSON is functional evidence result.

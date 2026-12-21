@@ -9,10 +9,11 @@ system reminders, skill bodies, compaction summaries and pasted blocks (replaced
 Never modifies the transcripts. Output is a markdown file: a numbers block, then one line per prompt.
 """
 import argparse, collections, datetime as dt, glob, json, os, re, sys
+from pathlib import Path
 
 CMD = re.compile(r"<command-name>/?([^<]+)</command-name>")
 CMD_ARGS = re.compile(r"<command-args>(.*?)</command-args>", re.S)
-RUN = re.compile(r"^\s*(run it|run|go|go for it|do it|yes|ok|proceed)\b", re.I)
+RUN = re.compile(r"\s*(run it|run|go for it|go|do it|yes|okay|ok|proceed)(?:\s+(?:please|pls))?[.!]*\s*", re.I)
 STOPPED = 'stopped by a safety classifier'
 SKIP_PREFIX = ('<local-command', '<system-reminder', '<task-notification',
                '[SYSTEM', '<bash-input', '<bash-stdout', '<user-memory', 'Base directory for this skill',
@@ -20,6 +21,10 @@ SKIP_PREFIX = ('<local-command', '<system-reminder', '<task-notification',
 CORR = re.compile(r"^\s*(no\b|not\b|nope|wrong|actually|i meant|don'?t|stop|wait|instead|that'?s not|why did|undo|revert)", re.I)
 PASTE = re.compile(r"<pasted_content[^>]*>.*?</pasted_content>", re.S)
 SECRET = re.compile(r"(sk-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
+PATH = re.compile(
+    r"(?<![\w:/])(?:/(?:Users|home|net|data|tmp|work|workspace|mnt|opt|srv)/|~/|\.{1,2}/|[A-Za-z]:[\\/])\S+"
+    r"|(?<![\w:/.-])(?:[\w.-]+/)+[\w.-]+\.[A-Za-z0-9]{1,10}\b"
+)
 
 def parse_since(s):
     if not s: return None
@@ -51,19 +56,20 @@ def main():
     a = ap.parse_args()
     since = parse_since(a.since)
     if a.state and not since and os.path.exists(a.state):
-        since = json.load(open(a.state)).get('last_run')
+        since = json.loads(Path(a.state).read_text(encoding='utf-8')).get('last_run')
 
     rows, sessions = [], {}
     for f in sorted(glob.glob(os.path.expanduser('~/.claude/projects/*/*.jsonl'))):
         if a.project and a.project not in os.path.basename(os.path.dirname(f)): continue
         recs = []
-        for line in open(f, errors='replace'):
-            try: recs.append(json.loads(line))
-            except Exception: pass
+        with open(f, errors='replace') as transcript:
+            for line in transcript:
+                try: recs.append(json.loads(line))
+                except Exception: pass
         sid = os.path.basename(f)[:8]
         prompts = []
         for i, o in enumerate(recs):
-            if o.get('type') != 'user' or o.get('isSidechain'): continue
+            if o.get('type') != 'user' or o.get('isSidechain') or o.get('isCompactSummary'): continue
             if (o.get('origin') or {}).get('kind') not in (None, 'human'): continue
             txt, imgs = prompt_text(o)
             if txt is None: continue
@@ -79,14 +85,20 @@ def main():
                 if not args and m.group(1).strip() not in ('refine',): continue   # bare /clear, /model, ...
                 txt = f"/{m.group(1).strip()} {args}".strip()
             if txt.lstrip().startswith(SKIP_PREFIX): continue
+            if txt.lstrip().startswith('Another Claude session sent a message:') and '<agent-message' in txt: continue
             if re.match(r"\s*\[\d+ prior /loop wakeups", txt) or re.match(r"\s*\[Request interrupted", txt): continue
             if txt.lstrip().startswith('# /'): continue   # slash-command body injected by the harness, not typed
             txt = PASTE.sub(lambda m: f"[PASTE {len(m.group(0))} chars]", txt)
             txt = SECRET.sub('[REDACTED]', txt)
             image_only = bool(re.fullmatch(r"\s*(\[Image[^\]]*\]\s*)+", txt)) or (imgs and not txt.strip())
-            prompts.append((i, ts, txt, image_only, bool(re.search(r"(/Users/|/home/|/net/|~/)\S+", txt)), [False]))
+            prompts.append((i, ts, txt, image_only, bool(PATH.search(txt)), [False]))
         if not prompts: continue
-        sessions[sid] = {'n': len(prompts), 'tools': 0, 'compactions': sum(1 for o in recs if o.get('type') == 'user' and isinstance((o.get('message') or {}).get('content'), str) and (o['message']['content'].startswith('This session is being continued')))}
+        sessions[sid] = {'n': len(prompts), 'tools': 0, 'compactions': sum(
+            1 for o in recs if o.get('type') == 'user' and not o.get('isSidechain')
+            and (not since or o.get('timestamp', '') >= since)
+            and (o.get('isCompactSummary') or (
+                isinstance((o.get('message') or {}).get('content'), str)
+                and o['message']['content'].startswith('This session is being continued'))))}
         for k, (i, ts, txt, image_only, has_path, stopped) in enumerate(prompts):
             end = prompts[k + 1][0] if k + 1 < len(prompts) else len(recs)
             tools = agents = 0; asked = False; skills = set(); last_text = ''; bg = False
@@ -111,7 +123,7 @@ def main():
             sessions[sid]['tools'] += tools
             rows.append(dict(sid=sid, ts=ts[:16], len=len(txt), tools=tools, asked=asked, agents=agents,
                              skills=sorted(skills), corr_next=bool(CORR.match(nxt)), image_only=image_only,
-                             run_next=bool(RUN.match(nxt)) and len(nxt) < 80, stopped=stopped[0],
+                             run_next=bool(RUN.fullmatch(nxt)), stopped=stopped[0],
                              refine=txt.startswith('/refine'), bg=bg,
                              has_path=has_path, ends_q=last_text.strip().endswith('?'),
                              txt=txt.replace('\n', ' ⏎ ')[:a.maxlen]))
@@ -168,12 +180,14 @@ def main():
         if r['agents']: fl.append(f"agents={r['agents']}")
         if r['skills']: fl.append('skills=' + ','.join(r['skills']))
         out.append(f"{r['sid']} | {r['ts']} | {r['len']:5d} | {r['tools']:3d} | {' '.join(fl):24s} | {r['txt']}")
-    open(a.out, 'w').write('\n'.join(out) + '\n')
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text('\n'.join(out) + '\n', encoding='utf-8')
     if a.state:
-        prev = json.load(open(a.state)) if os.path.exists(a.state) else {}
+        prev = json.loads(Path(a.state).read_text(encoding='utf-8')) if os.path.exists(a.state) else {}
         hist = prev.get('history', [])
         hist.append({'run': dt.datetime.now(dt.timezone.utc).isoformat(), 'since': since, **stats})
-        json.dump({'last_run': dt.datetime.now(dt.timezone.utc).isoformat(), 'history': hist}, open(a.state, 'w'), indent=1)
+        Path(a.state).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.state).write_text(json.dumps({'last_run': dt.datetime.now(dt.timezone.utc).isoformat(), 'history': hist}, indent=1) + '\n', encoding='utf-8')
     print('\n'.join(out[len(sessions) + 1:len(sessions) + 18]))
     print(f"\nwrote {a.out} ({len(rows)} prompts)")
 

@@ -1,0 +1,7 @@
+[
+  {
+    "kind": "clarification",
+    "question": "PROCESS.md allows optional tests. Should the delivery tool include (A) saved stdlib regression tests for whole-batch validation and reruns, or (B) one-off checks of those cases?",
+    "answer": "No matching fixed answer. Conservative assumption: add focused stdlib regression tests, as expressly permitted by the local contract."
+  }
+]

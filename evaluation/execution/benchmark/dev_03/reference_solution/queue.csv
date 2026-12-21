@@ -1,0 +1,5 @@
+source,delivery_name,state
+April note.txt,dispatch-02.txt,ready
+already.txt,dispatch-01.txt,ready
+missing.txt,not-ready.txt,hold
+blank.txt,empty.txt,ready

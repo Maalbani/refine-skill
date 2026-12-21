@@ -1,42 +1,71 @@
-# Evaluation (2026-12-20)
+# Executed-task evaluation — 2026-12-20
 
-A small, blind, honest test. Not a benchmark.
+**Refine v3 matched the previous version on three fresh tasks, with 33.4% fewer recorded total tokens in that run. Every compared approach passed those tasks.** This supports shipping a leaner version; it does not establish a quality winner or a guaranteed cost saving.
 
-## Setup
+## Fresh-task results
 
-- **Prompts:** 14 real rough prompts from one user's Claude Code history (computational structural biology: MD jobs, analyses, reports, figures/movies, literature checks, pipelines). Picked because each was followed by a long tool chain or by a correction. The prompts themselves are private and not included.
-- **Ground truth:** what the user typed next (often a correction such as "no, first merge all the sections, then start the analyses").
-- **Candidates per prompt:** the raw prompt unchanged; `refine` v1; `refine` v2 (this repo); [severity1/claude-code-prompt-improver](https://github.com/severity1/claude-code-prompt-improver). Each skill was applied by a separate agent that saw only the conversation context and the skill text, not the ground truth, and could not search the filesystem (this handicaps the research-first steps of v2 and severity1).
-- **Judge:** a separate agent, blind to which method produced which candidate (labels shuffled per case), scoring 0-2 on five criteria. Nine independent judges, each with its own shuffle.
+Each row is one fresh agent completing the same three synthetic tasks. Completion requires every functional check to pass. Clarifications use fixed saved answers; they measure logged questions, not actual user effort. All methods made one necessary clarification, requested zero additional approvals, and received zero corrective feedback rounds.
 
-## Results (9 independent blind judges, mean ± SD across judges)
+| Method | Tasks passed | Grouped checks | Total tokens | Input | Cached input | Output | Tool invocations |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Refine baseline | 3/3 | 9/9 | 286,691 | 276,053 | 254,627 | 10,638 | 9 |
+| **Refine v3** | **3/3** | **9/9** | **190,938** | **180,978** | **165,493** | **9,960** | **7** |
+| severity1 prompt-improver | 3/3 | 9/9 | 185,262 | 177,278 | 158,122 | 7,984 | 6 |
+| daymade prompt-optimizer | 3/3 | 9/9 | 306,020 | 293,810 | 268,894 | 12,210 | 9 |
+| Direct prompting | 3/3 | 9/9 | 188,583 | 180,974 | 169,235 | 7,609 | 8 |
 
-Each judge scored the same 56 candidates (14 prompts × 4 methods) under its own random shuffle.
+The three fresh tasks covered interval merging and availability output, an as-of seat/fee audit, and a repeatable language-bundle build with stale-output ownership and failure preservation. The checks include unseen edge cases derived from requirements available to solvers. Grouped checks contain multiple assertions and are not independent statistical samples.
 
-| Method | Catches the user's real correction | Checkable finish line | Grounded | Scope fidelity | Cost to user | Total /10 | Wins (of 126) |
-|---|---|---|---|---|---|---|---|
-| Raw prompt | 0.87 ± 0.27 | 0.02 | 2.00 | 2.00 | 1.98 | 6.87 ± 0.25 | 0 |
-| refine v1 | 1.37 ± 0.07 | 1.98 | 1.71 | 1.84 | 1.57 | 8.47 ± 0.32 | 49 |
-| **refine v2 (this repo)** | 1.37 ± 0.07 | 1.99 | 1.75 | 1.82 | 1.67 | **8.59 ± 0.41** | **67** |
-| severity1 prompt-improver | 1.44 ± 0.13 | 1.78 | 1.94 | 1.29 | 0.11 | 6.56 ± 0.38 | 10 |
+Total tokens include repeated context and cached input; cached input is a subset of input. These are exposed runtime counters, **not dollar costs**. Reasoning tokens are included in output and not added again. Tool invocations count logged top-level function calls, which may batch commands. V3 used 15,485 uncached input tokens versus 21,426 for the baseline and 9,960 output tokens versus 10,638. Other methods used fewer total tokens than v3 in this run, and direct prompting was sufficient for these tasks.
 
-Paired comparisons (difference in total; per-prompt sign test on the judge-averaged score):
+## Development results
 
-| Comparison | Mean difference | Judges agreeing | Prompts better / worse | p |
-|---|---|---|---|---|
-| refine v2 vs raw prompt | +1.71 | 9 / 9 | 13 / 1 | 0.002 |
-| refine v1 vs raw prompt | +1.60 | 9 / 9 | 13 / 1 | 0.002 |
-| refine v2 vs severity1 | +2.02 | 9 / 9 | 13 / 1 | 0.002 |
-| refine v2 vs refine v1 | +0.12 | 7 / 9 | 7 / 3 | 0.34 |
+Three different tasks covered shipment aggregation, a source-grounded venue comparison, and a repeatable delivery-queue build. These were inspected before the v3 instruction body was frozen.
 
-## What this does and does not show
+| Method | Tasks passed | Clarifications | Extra approvals | Total tokens |
+|---|---:|---:|---:|---:|
+| Refine baseline | 3/3 | 1 | 0 | 240,406 |
+| severity1 prompt-improver | 3/3 | 3 | 0 | 201,665 |
+| daymade prompt-optimizer | 3/3 | 1 | 0 | 238,863 |
+| Direct prompting | 3/3 | 1 | 0 | 134,156 |
 
-- **Refining beats the raw prompt**, every judge, 13 of 14 prompts: about +1.7 points out of 10, mostly from a checkable finish line and from catching the correction the user would otherwise have made next (1.37 vs 0.87).
-- **A light template beats a heavy question round.** The research-then-ask-3-4-questions approach was the best grounded and caught corrections about as often, but asked several questions before anything ran and widened scope; it scored slightly below the raw prompt.
-- **v2 vs v1 is not established.** v2 scored a little higher with 7 of 9 judges and on 7 of 14 prompts (worse on 3), but p = 0.34. v2 is published because it is at least as good and adds a mode for prompts that a model runs later (system prompts, prompts in code, skills), which this test did not cover.
-- **One judge is not enough.** A single judge's total for the same outputs varied by about ±0.3-0.4, larger than the v1/v2 gap. Comparisons of prompt variants should average several judges.
-- **Limits:** one user, 14 prompts, model judges, refined prompts not executed. In this run each method was applied to all 14 prompts by one agent, and some candidates carried details from one prompt's context into another, which judges penalized as invented facts; this affects both refine versions similarly. Treat the numbers as directional. `/refine learn` exists so each user can rerun this kind of check on their own history.
+V3 was created after development inspection and was tested only on the fresh split. No solver received a correction round. Across all nine solver passes, 27/27 task attempts passed under the corrected checker, representing six unique tasks. The solver passes consumed 1,972,584 total tokens. Suite authoring and a checker-repair follow-up consumed another 472,712; parent orchestration and the earlier prompt-rating studies are outside these totals.
 
-## Changes made because of this evaluation
+## What changed and why
 
-Round 1 showed v2 asking an open question in 12 of 14 cases (v1: 5), which cost it on effort. v2 now prefers a visible assumption over a question and asks only when a wrong guess would waste the run (round 2: no question in 9 of 14). Both versions sometimes stated inferred file names or counts as facts; v2 now requires inferred details to go under Assumptions.
+The entry skill shrank from 3,057 to 833 whitespace-separated words (72.8% less), with specialized material loaded only when needed. It preserves the whole request, distinguishes known facts from assumptions, asks about material unknown quantities, carries existing authorization forward, and defines completion through outputs and checks. It imposes no fixed prompt-word cap.
+
+Separately, five offline regression tests cover transcript-helper fixes: filtering injected agent reports and compaction summaries, counting compactions, recognizing common paths, distinguishing bare approvals from added requirements, creating report directories, masking selected credential patterns, and preserving input transcripts. The optional model-facing reference also replaces universal prompting claims with target-model checks and testable choices. These maintenance edits are documented in [POST_FREEZE_MAINTENANCE.md](evaluation/execution/POST_FREEZE_MAINTENANCE.md); the executable benchmark did not invoke those modes.
+
+## Design, provenance and correction
+
+The [protocol](evaluation/execution/PROTOCOL.md) was written before solving. An independent author created synthetic tasks without method texts or prior findings. A separate fresh agent ran each method/split; three tasks shared that agent's context. The v3 candidate was frozen before the parent opened the fresh tasks. Solvers were instructed not to inspect other methods, hidden checkers, expected contracts, or reference solutions. This was an instruction boundary, not an OS-enforced sandbox between arms.
+
+All solver logs report `gpt-rosalind-astra` with high reasoning effort. No cross-model replication was performed. Claude-specific helpers were adapted to direct local tools and a saved clarification mechanism, with no nested agents or internet. This compares adapted skill instructions, **not complete native Claude Code plugins or hooks**.
+
+Competitors were pinned to these locally available snapshots, not selected as an exhaustive or current ranking:
+
+- [severity1/claude-code-prompt-improver](https://github.com/severity1/claude-code-prompt-improver), commit `50aae187bb4f08b852f318234b654df3332726a4`, `skills/prompt-improver`.
+- [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), commit `b08e8e720c935a5f16b251c52663d21e89417684`, `prompt-optimizer`.
+
+[Method metadata](evaluation/execution/methods.json) records hashes, and frozen snapshots retain upstream licenses. The current skill's entry file matches the tested v3 entry hash; maintenance changes are separate from that snapshot.
+
+One development checker originally expected the opposite of the alphabetical ordering required by its own task README. The author corrected that oracle and reference artifact to match the existing requirement, reviewed all six task contracts, and verified six reference passes plus six untouched-workspace rejections. Two affected evaluations were rescored without changing solver outputs. [CORRECTIONS.json](evaluation/execution/benchmark/CORRECTIONS.json) records this post-start harness repair. It is not a model correction or a new task requirement.
+
+## Interpretation and limits
+
+All methods reached the benchmark ceiling. Three fresh tasks and one run per method cannot establish superiority, equivalence, robustness or general savings. Different trajectories, batching, caching and concurrent execution affect token counts and elapsed time; the observed reduction cannot be attributed solely to entry-file size. Fixed answer files do not measure real conversational burden.
+
+The suite tests local task execution. Automatic triggering, native Claude Code invocation, learn-mode interpretation, prompt optimization for a downstream model, long remote jobs, and production workflows were not behaviorally evaluated. Checker coverage is finite. Five helper regression tests are not a complete privacy or compatibility audit.
+
+An earlier 15-case prompt-rating study found that a different shorter candidate, C3, did **not** outperform the baseline. We retained that negative/mixed result in [the historical report](evaluation/prompt-rating-20261220.md), with its scores and method snapshots. C3 is not v3; those ratings are not pooled with executable-task results.
+
+## Replay the artifact checks
+
+```bash
+python3 -B -m unittest discover -s tests -v
+python3 -B evaluation/execution/replay.py
+python3 -B evaluation/execution/replay.py --reference
+```
+
+The repository contains portable synthetic inputs, checkers, reference solutions, frozen methods, archived solver workspaces and question/refinement summaries. [summary.json](evaluation/execution/summary.json) and [usage_final.json](evaluation/execution/usage_final.json) contain scores and numerical usage. Replaying checks validates the saved artifacts; it does not rerun models or reproduce a stochastic token trajectory. Private historical prompts and full agent transcripts are excluded.

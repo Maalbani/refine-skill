@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "sku": "A7",
+      "net_units": 3
+    },
+    {
+      "sku": "B2",
+      "net_units": -2
+    },
+    {
+      "sku": "C9",
+      "net_units": 0
+    }
+  ]
+}

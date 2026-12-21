@@ -1,0 +1,3 @@
+I reviewed the supplied prior conversation, availability.py, CONTRACT.md, windows.json, and display_settings.json. The exporter currently emits one record per open row, without trimming, validation, sorting, or merging. CONTRACT.md supplies the complete interval rules and preserves the display-facing API. No clarification or further approval is needed.
+
+I will validate open rows, skip cancelled rows before reading other fields, merge overlapping and touching windows by trimmed room, sort the output, and regenerate availability.json. I will preserve FORMAT_VERSION, label(room), the input files, and the documented JSON format, then check malformed input and interval edge cases.

@@ -1,0 +1,3 @@
+Implemented stage_queue.py with optional ROOT (default current directory), exact ready filtering, full validation before changes, byte-preserving copies, identical-file reuse, and sorted deterministic SHA-256 index. Staged dispatch-01.txt (reused), dispatch-02.txt and empty.txt; preserved human-note.txt and source files. Added test_stage_queue.py.
+
+Checks: python3 -B -m unittest -v test_stage_queue.py — 6 tests passed, covering missing selected sources, conflicting outputs, duplicates, ignored states/empty selection, binary/empty copies, reruns and reuse mtimes. Ran the actual batch with explicit ROOT and again using default ROOT. Verified each copied byte and digest, stable index bytes, unchanged existing-file mtimes, and all protected source/config bytes and mtimes.

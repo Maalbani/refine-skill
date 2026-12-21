@@ -1,0 +1,7 @@
+[
+  {
+    "id": "snapshot_cutoff",
+    "question": "What local cutoff date and time should the board snapshot use?",
+    "answer": "Use 2026-05-12T17:00, inclusive. You may proceed with all local work."
+  }
+]
