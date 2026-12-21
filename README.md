@@ -12,22 +12,29 @@ Turn a rough request into a grounded instruction with clear scope and a checkabl
 
 - **Refine:** inspect relevant context, make assumptions visible, ask only material questions, and show the task before an unapproved action.
 - **Go:** show the useful refinement and carry out work already authorized by the user.
-- **Learn:** review local Claude Code prompting history and propose changes for approval. Start with statistics and a bounded sample instead of loading the entire corpus by default.
-- **Specialized modes:** long jobs and model-facing prompts have separate guidance, loaded when needed.
+- **Learn:** review local Claude Code prompting history and propose changes for approval.
+- **Specialized modes:** long jobs and model-facing prompts have separate guidance.
 
-## What's improved in v3
+## What's in v4
 
-The entry file is **833 words instead of 3,057**. Mode-specific detail moved to references; requirements and completion checks take priority over a rigid output-length cap. Existing approval carries forward within its scope.
+v4 adds eight rules for the refined prompt, including: keep the whole request, check instead of guessing, stay within about 15 lines, start safe work without asking, and use a one-paragraph form for tasks that are already specific. It keeps v3's fixes to the transcript extractor, with five offline tests.
 
-Learn-mode fixes prevent injected agent reports and checkpoint summaries from being counted as human prompts, recognize more workspace paths, and distinguish bare approval from approval that adds requirements. The extractor creates missing report directories and preserves the source transcripts. Five offline regression tests cover these behaviors. The optional model-facing guide now treats prompting heuristics as choices to test and verifies API behavior against the target model.
+v3 is a leaner alternative (833 words against about 3,700). It is kept in `evaluation/execution/methods/refine_v3/`.
 
 ## Evidence
 
-On three fresh executable tasks, both v3 and the previous baseline passed every functional check. The v3 solver pass recorded **190,938 total tokens versus 286,691 for the baseline**, about **33% fewer**, with one necessary clarification each. Totals include cached input and are not a billing estimate.
+Blind model judges scored refined versions of real prompts out of 10. On 17 prompts from conversations not used for tuning:
 
-This is a small, single-run result under one Codex model. It does not establish universal superiority or a guaranteed saving. The comparison includes two public alternatives and direct prompting. See [EVAL.md](EVAL.md) for all outcomes, costs, adaptations and limitations.
+| Method | Score |
+|---|---:|
+| v2 | 9.40 |
+| **v4** | 9.32 |
+| severity1 prompt-improver | 8.54 |
+| dex prompt-improver | 8.22 |
+| daymade prompt-optimizer | 8.06 |
+| Raw prompt | 7.78 |
 
-The repository includes synthetic task inputs, reference solutions, functional checkers, archived solver outputs and numerical usage records so the artifact checks can be replayed without a model. Historical private conversation prompts are excluded.
+So refining helped, and v4 beat these three public skills, but **it has not been shown to beat our own earlier versions**. This is one user's work, scored by models, with nothing executed. See [EVAL.md](EVAL.md) for the full results, a mistake in our test split, and a separate executed-task test of v3 in which every method passed.
 
 ## Install
 

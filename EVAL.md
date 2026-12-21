@@ -1,4 +1,54 @@
-# Executed-task evaluation — 2026-12-20
+# Evaluation
+
+## Part 1: blind-judged comparison of v4 (2026-12-21)
+
+**Refining beat sending the raw prompt, and v4 beat three public skills. We have not shown that v4 is better than our own v2 or v3 on prompts from conversations it was not tuned on.**
+
+Each case is a real rough prompt from one user's Claude Code history, with the user's next message as the answer key. Judges were Claude models that saw shuffled, unlabelled candidates. They scored five criteria from 0 to 2; nothing was executed.
+
+### Split error
+
+Rules were tuned on 60 prompts and tested on 40 others. The prompts did not overlap, but **23 of the 40 test prompts came from conversations that also supplied tuning prompts**. The 17 remaining prompts are the cleaner test, so both results are shown. That subset was defined after the scores were seen.
+
+### Main comparison (4 judges)
+
+| Method | Total /10, 17 unseen-conversation prompts | v4 minus method (95% bootstrap interval) | v4 better / worse / tied | Total /10, all 40 | v4 minus method, all 40 |
+|---|---:|---:|---:|---:|---:|
+| **v4 (this repo)** | 9.32 | - | - | 9.38 | - |
+| v2 | 9.40 | -0.07 (-0.28 to +0.12) | 4 / 4 / 9 | 9.09 | +0.29 |
+| severity1 prompt-improver | 8.54 | +0.78 (+0.40 to +1.19) | 13 / 1 / 3 | 8.18 | +1.19 |
+| dex prompt-improver | 8.22 | +1.10 (+0.74 to +1.41) | 16 / 1 / 0 | 8.16 | +1.22 |
+| daymade prompt-optimizer | 8.06 | +1.26 (+0.82 to +1.68) | 16 / 1 / 0 | 7.90 | +1.48 |
+| Raw prompt | 7.78 | +1.54 (+0.82 to +2.12) | 15 / 2 / 0 | 7.62 | +1.76 |
+
+v4 did not catch clearly more of the user's real corrections: on the 17 prompts it scored 1.71, against 1.63 raw, 1.75 for v2 and 1.81 for dex. Its lead over raw prompts comes mainly from adding a checkable finish line, and its lead over the public skills mainly from being shorter.
+
+### v4 against v3 (3 judges)
+
+| Method | Total /10, 13 unseen-conversation prompts | Total /10, all 30 |
+|---|---:|---:|
+| **v4** | 8.74 | 8.92 |
+| v3 | 8.49 | 8.36 |
+| Raw prompt | 7.01 | 7.01 |
+
+v4 led v3 by 0.26 on the 13 prompts (interval -0.26 to +0.71, 9 better / 4 worse, p = 0.27), which is not conclusive. On all 30 it led by 0.56 (p = 0.002). v3 is a much smaller file: 833 words against about 3,700.
+
+### Limits
+
+- One user, one field, and model judges reading text. The scores are not task success.
+- The rubric rewards explicit finish lines and brevity, which v4 was tuned for.
+- Each generator handled 10 prompts per batch, so cases were not fully isolated.
+- A fifth judge in the main comparison hit a usage limit and scored nothing. In the v3 comparison, a safety filter stopped both versions on the same 10 prompts, which were dropped, and stopped one judge on another 10.
+- The v3 comparison reused prompts from the main one and ran on a different Claude model, so compare scores only within a table.
+- The public skills were adapted to a text-only setting without their hooks or research tools. They are three popular options, not a survey.
+- After testing, one explanatory sentence was reworded and personal examples were made generic. The rules did not change.
+- An independent [15-prompt study](evaluation/prompt-rating-20261220.md) with Codex judges found that an earlier short candidate (C3), which v4 builds on, scored 0.27 below the baseline.
+
+[Per-judge scores](evaluation/blind-judge-20261221/scores.csv) are included. The prompts are private and are not.
+
+# Part 2: executed-task evaluation of v3 (2026-12-20)
+
+This part tested v3, the previous release. **The current version (v4) was not run on these tasks.**
 
 **Refine v3 matched the previous version on three fresh tasks, with 33.4% fewer recorded total tokens in that run. Every compared approach passed those tasks.** This supports shipping a leaner version; it does not establish a quality winner or a guaranteed cost saving.
 
@@ -48,7 +98,7 @@ Competitors were pinned to these locally available snapshots, not selected as an
 - [severity1/claude-code-prompt-improver](https://github.com/severity1/claude-code-prompt-improver), commit `50aae187bb4f08b852f318234b654df3332726a4`, `skills/prompt-improver`.
 - [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), commit `b08e8e720c935a5f16b251c52663d21e89417684`, `prompt-optimizer`.
 
-[Method metadata](evaluation/execution/methods.json) records hashes, and frozen snapshots retain upstream licenses. The current skill's entry file matches the tested v3 entry hash; maintenance changes are separate from that snapshot.
+[Method metadata](evaluation/execution/methods.json) records hashes, and frozen snapshots retain upstream licenses. The tested v3 text is kept in `evaluation/execution/methods/refine_v3/`; it is no longer the shipped skill.
 
 One development checker originally expected the opposite of the alphabetical ordering required by its own task README. The author corrected that oracle and reference artifact to match the existing requirement, reviewed all six task contracts, and verified six reference passes plus six untouched-workspace rejections. Two affected evaluations were rescored without changing solver outputs. [CORRECTIONS.json](evaluation/execution/benchmark/CORRECTIONS.json) records this post-start harness repair. It is not a model correction or a new task requirement.
 
