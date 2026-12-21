@@ -5,14 +5,15 @@ Turn a rough request into a grounded instruction with clear scope and a checkabl
 ## Use it
 
 ```text
-/refine make this report clearer
+/refine make this report clearer        # Claude Code
+$refine make this report clearer        # Codex
 /refine go fix the CSV export
 /refine learn
 ```
 
 - **Refine:** inspect relevant context, make assumptions visible, ask only material questions, and show the task before an unapproved action.
 - **Go:** show the useful refinement and carry out work already authorized by the user.
-- **Learn:** review local Claude Code prompting history and propose changes for approval.
+- **Learn:** review local Claude Code or Codex prompting history and propose changes for approval.
 - **Specialized modes:** long jobs and model-facing prompts have separate guidance.
 
 ## What's in v4
@@ -38,16 +39,20 @@ So refining helped, and v4 beat these three public skills, but **it has not been
 
 ## Install
 
-Requires Claude Code and Python 3 for learn mode. Download and unpack the repository, then run from its root. Back up an existing installation before updating.
+The same folder works in Claude Code and Codex. Learn mode needs Python 3. Download and unpack the repository, then run from its root. Back up an existing installation before updating.
 
 ```bash
-mkdir -p ~/.claude/skills
-cp -R ./refine ~/.claude/skills/
+# Claude Code
+mkdir -p ~/.claude/skills && cp -R ./refine ~/.claude/skills/
+# Codex
+mkdir -p ~/.codex/skills && cp -R ./refine ~/.codex/skills/
 ```
 
-Check for `refine` in `/skills`, then try `/refine`. Copy the whole folder so references and scripts are available. See the [Claude Code skill documentation](https://code.claude.com/docs/en/skills).
+Start a new session. In Claude Code, check for `refine` in `/skills` and type `/refine ...`. In Codex, type `$refine ...`. Copy the whole folder so references, scripts and `agents/openai.yaml` are available. See the [Claude Code skill documentation](https://code.claude.com/docs/en/skills).
 
-The task-refinement workflow can be used by other agents, but the transcript extractor is specific to Claude Code. Native Claude Code runtime invocation was not part of the new execution comparison. The optional reminder hook is not enabled by copying the folder.
+Learn mode reads Claude Code transcripts by default and Codex rollouts with `--source codex` (or both with `--source all`); the skill picks the agent it is running in. The optional reminder hook is Claude Code only and is not enabled by copying the folder.
+
+**Codex check (2026-12-21):** five real requests were run in Codex CLI 0.179 with a read-only sandbox, against the earlier Codex-specific version of refine, plus one learn-mode run. Both versions loaded natively and grounded their prompts in the real files. This version asked no questions where the older one asked two, answered the read-only part of a request directly, and ended with a single "run" choice. Learn mode read the Codex history and proposed changes without applying them. This was a smoke test of five requests, not a scored comparison.
 
 ## Check the package
 

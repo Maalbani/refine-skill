@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Extract human prompts and turn-level signals from Claude Code session transcripts.
+"""Extract human prompts and turn-level signals from Claude Code or Codex session transcripts.
 
 Usage:
-  python3 -I extract_prompts.py --out prompts.md [--since 7d|2026-10-01] [--project SUBSTR] [--state state.json]
+  python3 -I extract_prompts.py --out prompts.md [--source claude|codex|all] [--since 7d|2026-10-01]
+                                [--project SUBSTR] [--state state.json]
 
-Reads ~/.claude/projects/*/*.jsonl. Keeps only prompts the human typed. Drops tool results,
+Reads ~/.claude/projects/*/*.jsonl (Claude Code) and/or ~/.codex/sessions/**/rollout-*.jsonl (Codex). Keeps only prompts the human typed. Drops tool results,
 system reminders, skill bodies, compaction summaries and pasted blocks (replaced by [PASTE n chars]).
 Never modifies the transcripts. Output is a markdown file: a numbers block, then one line per prompt.
 """
@@ -46,6 +47,67 @@ def prompt_text(o):
     else: return None, 0
     return txt, 0
 
+CODEX_SKIP = ('<environment_context', '<subagent_notification', '<skill>', '<turn_aborted', '<codex_internal',
+              '<send_user_message', '<user_instructions', '# AGENTS.md instructions', '<image name=', '</image>')
+CODEX_TOOLS = ('function_call', 'custom_tool_call', 'web_search_call', 'tool_search_call', 'local_shell_call')
+
+def codex_records(f):
+    """Turn a Codex rollout into Claude-shaped records so one analysis covers both agents.
+    Returns (records, cwd) or (None, None) for a subagent thread."""
+    recs, cwd = [], ''
+    with open(f, errors='replace') as transcript:
+        for line in transcript:
+            try: o = json.loads(line)
+            except Exception: continue
+            p, t, ts = o.get('payload') or {}, o.get('type'), o.get('timestamp', '')
+            if t == 'session_meta':
+                if p.get('parent_thread_id') or p.get('forked_from_id'): return None, None
+                cwd = cwd or p.get('cwd', '')
+            elif t == 'compacted' or (t == 'event_msg' and p.get('type') == 'context_compacted'):
+                recs.append({'type': 'user', 'timestamp': ts, 'isCompactSummary': True, 'message': {'content': ''}})
+            elif t == 'response_item' and p.get('type') == 'message' and p.get('role') == 'user':
+                blocks = [b for b in p.get('content') or [] if isinstance(b, dict)]
+                texts = [b.get('text', '') for b in blocks if b.get('type') == 'input_text'
+                         and not b.get('text', '').lstrip().startswith(CODEX_SKIP)]
+                imgs = sum(1 for b in blocks if b.get('type') == 'input_image')
+                injected = [b for b in blocks if b.get('type') == 'input_text' and b.get('text', '').lstrip().startswith('<subagent_notification')]
+                if injected and not texts:
+                    recs.append({'type': 'user', 'timestamp': ts, 'message': {'content': '<task-notification>'}})
+                    continue
+                for x in blocks:
+                    m = re.match(r"\s*<skill>\s*<name>([^<]+)</name>", x.get('text', '') or '')
+                    if m: recs.append({'type': 'assistant', 'timestamp': ts, 'message': {'content': [
+                        {'type': 'tool_use', 'name': 'Skill', 'input': {'skill': m.group(1).strip()}}]}})
+                if not texts and not imgs: continue
+                content = [{'type': 'text', 'text': x} for x in texts] + [{'type': 'image'}] * imgs
+                recs.append({'type': 'user', 'timestamp': ts, 'message': {'content': content}})
+            elif t == 'response_item' and p.get('type') in CODEX_TOOLS:
+                n = p.get('name', '') or p.get('type')
+                blk = {'type': 'tool_use', 'name': 'AskUserQuestion' if n.startswith('request_user_input') else
+                       ('Agent' if n in ('spawn_agent', 'spawn_subagent') else n)}
+                recs.append({'type': 'assistant', 'timestamp': ts, 'message': {'content': [blk]}})
+            elif t == 'response_item' and p.get('type') == 'message' and p.get('role') == 'assistant':
+                txt = '\n'.join(b.get('text', '') for b in p.get('content') or [] if isinstance(b, dict))
+                recs.append({'type': 'assistant', 'timestamp': ts, 'message': {'content': [{'type': 'text', 'text': txt}]}})
+    return recs, cwd
+
+def transcript_files(source, project):
+    """Yield (session id, records) for each top-level session of the chosen agent(s)."""
+    if source in ('claude', 'all'):
+        for f in sorted(glob.glob(os.path.expanduser('~/.claude/projects/*/*.jsonl'))):
+            if project and project not in os.path.basename(os.path.dirname(f)): continue
+            recs = []
+            with open(f, errors='replace') as transcript:
+                for line in transcript:
+                    try: recs.append(json.loads(line))
+                    except Exception: pass
+            yield os.path.basename(f)[:8], recs
+    if source in ('codex', 'all'):
+        for f in sorted(glob.glob(os.path.expanduser('~/.codex/sessions/**/rollout-*.jsonl'), recursive=True)):
+            recs, cwd = codex_records(f)
+            if recs is None or (project and project not in cwd): continue
+            yield 'x' + os.path.basename(f)[:-6][-7:], recs
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
@@ -53,20 +115,15 @@ def main():
     ap.add_argument('--project', default='', help='substring filter on project dir name')
     ap.add_argument('--state', default=None, help='JSON file to read last_run from and write this run to')
     ap.add_argument('--maxlen', type=int, default=400)
+    ap.add_argument('--source', choices=('claude', 'codex', 'all'), default='claude',
+                    help='which agent transcripts to read; Codex session ids start with x')
     a = ap.parse_args()
     since = parse_since(a.since)
     if a.state and not since and os.path.exists(a.state):
         since = json.loads(Path(a.state).read_text(encoding='utf-8')).get('last_run')
 
     rows, sessions = [], {}
-    for f in sorted(glob.glob(os.path.expanduser('~/.claude/projects/*/*.jsonl'))):
-        if a.project and a.project not in os.path.basename(os.path.dirname(f)): continue
-        recs = []
-        with open(f, errors='replace') as transcript:
-            for line in transcript:
-                try: recs.append(json.loads(line))
-                except Exception: pass
-        sid = os.path.basename(f)[:8]
+    for sid, recs in transcript_files(a.source, a.project):
         prompts = []
         for i, o in enumerate(recs):
             if o.get('type') != 'user' or o.get('isSidechain') or o.get('isCompactSummary'): continue
@@ -124,7 +181,7 @@ def main():
             rows.append(dict(sid=sid, ts=ts[:16], len=len(txt), tools=tools, asked=asked, agents=agents,
                              skills=sorted(skills), corr_next=bool(CORR.match(nxt)), image_only=image_only,
                              run_next=bool(RUN.fullmatch(nxt)), stopped=stopped[0],
-                             refine=txt.startswith('/refine'), bg=bg,
+                             refine=txt.startswith(('/refine', '$refine')), bg=bg,
                              has_path=has_path, ends_q=last_text.strip().endswith('?'),
                              txt=txt.replace('\n', ' ⏎ ')[:a.maxlen]))
 
@@ -159,7 +216,7 @@ def main():
             f"- prompts with a file path: {pct(stats['with_path'])}",
             f"- avg tool calls after a short prompt with no path: {stats['avg_tools_short_nopath']}",
             f"- avg tool calls after a prompt with a path: {stats['avg_tools_with_path']}",
-            f"- structured clarifying questions by Claude: {stats['asked']}",
+            f"- structured clarifying questions by the agent: {stats['asked']}",
             f"- next prompt looked like a correction: {stats['corrections']}",
             f"- context compactions: {stats['compactions']}",
             f"- /refine prompts: {stats['refine_prompts']} (followed by a bare 'run it': {stats['refine_then_bare_run']})",

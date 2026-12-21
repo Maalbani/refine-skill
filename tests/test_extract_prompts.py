@@ -96,5 +96,51 @@ class ExtractorTests(unittest.TestCase):
         self.assertEqual(stats['refine_then_bare_run'], 1)
 
 
+class CodexTests(unittest.TestCase):
+    def test_codex_rollout_keeps_typed_prompts_only(self):
+        def item(payload, minute, kind='response_item'):
+            return {'type': kind, 'timestamp': f'2026-01-01T00:{minute:02d}:00Z', 'payload': payload}
+        def said(text, minute, role='user'):
+            return item({'type': 'message', 'role': role, 'content': [{'type': 'input_text', 'text': text}]}, minute)
+        events = [
+            item({'id': 's1', 'cwd': '/work/proj'}, 0, 'session_meta'),
+            said('# AGENTS.md instructions for /work/proj\nINJECTED RULES', 0),
+            said('<environment_context>\nINJECTED ENV</environment_context>', 0),
+            said('$refine make the figure better', 1),
+            said('<skill>\n<name>refine</name>\nSKILL BODY</skill>', 1),
+            item({'type': 'function_call', 'name': 'shell', 'arguments': '{}'}, 2),
+            item({'type': 'function_call', 'name': 'request_user_input_async', 'arguments': '{}'}, 2),
+            item({'type': 'function_call_output', 'output': 'PRIVATE TOOL OUTPUT'}, 2),
+            said('run it', 3),
+            item({'type': 'custom_tool_call', 'name': 'apply_patch'}, 4),
+            item({}, 5, 'compacted'),
+            said('No, keep both panels.', 6),
+        ]
+        sub = [item({'id': 's2', 'parent_thread_id': 's1', 'cwd': '/work/proj'}, 0, 'session_meta'),
+               said('SUBAGENT BRIEF', 1)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            main_f, sub_f = root / 'rollout-main-0001.jsonl', root / 'rollout-sub-0002.jsonl'
+            main_f.write_text(''.join(json.dumps(e) + '\n' for e in events))
+            sub_f.write_text(''.join(json.dumps(e) + '\n' for e in sub))
+            before = main_f.read_bytes()
+            out, state = root / 'r.md', root / 's.json'
+            with patch.object(extractor.glob, 'glob', side_effect=lambda pat, **k: [str(main_f), str(sub_f)] if '.codex' in pat else []), \
+                    patch.object(sys, 'argv', [str(SCRIPT), '--out', str(out), '--state', str(state), '--source', 'codex']), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                extractor.main()
+            self.assertEqual(main_f.read_bytes(), before)
+            report, stats = out.read_text(), json.loads(state.read_text())['history'][-1]
+        self.assertEqual(stats['prompts'], 3)
+        self.assertEqual(stats['refine_prompts'], 1)
+        self.assertEqual(stats['refine_then_bare_run'], 1)
+        self.assertEqual(stats['corrections'], 1)
+        self.assertEqual(stats['compactions'], 1)
+        self.assertEqual(stats['asked'], 1)
+        self.assertIn('skills=refine', report)
+        for text in ['INJECTED', 'SKILL BODY', 'PRIVATE TOOL OUTPUT', 'SUBAGENT BRIEF']:
+            self.assertNotIn(text, report)
+
+
 if __name__ == '__main__':
     unittest.main()

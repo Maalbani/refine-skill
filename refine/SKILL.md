@@ -1,6 +1,6 @@
 ---
 name: refine
-description: "Turn a rough, vague or overloaded request into a precise prompt that Claude (or any coding agent) can act on well, then show it for approval before running it (`/refine go ...` shows it and runs it in the same turn). Use whenever the user types /refine, asks to improve, tighten, rewrite or \"make better\" a prompt, asks \"how should I ask you to do X\", or pastes a prompt and asks if it is good. Also use to improve a prompt that a model will run later: a system prompt, a prompt string in code, an LLM-judge or classifier rubric, a subagent brief, a SKILL.md or its description. Also use proactively when a request is multi-step and is missing a done-criterion, names no files or targets, or stacks several unrelated asks. Not for one-line tasks that are already specific. Has a learn mode (/refine learn, \"analyze my prompts\", \"how have I been prompting\", \"self-improvement cycle\", \"audit my Claude Code setup\") that reads local session transcripts, measures prompting patterns, and proposes changes to CLAUDE.md, memory and skills for approval."
+description: "Turn a rough, vague or overloaded request into a precise prompt that a coding agent (Claude Code, Codex) can act on well, and show it for approval before running it. Use when the user types /refine or $refine (\"refine go ...\" shows and runs it), asks to improve, tighten or rewrite a prompt, asks how to ask for X, or pastes a prompt and asks if it is good. Also for prompts a model runs later: system prompts, prompts in code, judge rubrics, subagent briefs, SKILL.md files. Use proactively when a multi-step request has no done-criterion, names no files or targets, or stacks unrelated asks. Not for one-line tasks that are already specific. Learn mode (refine learn, \"analyze my prompts\", \"audit my setup\") reads local Claude Code or Codex transcripts and proposes changes to CLAUDE.md or AGENTS.md, memory and skills for approval."
 ---
 
 # Refine
@@ -22,9 +22,11 @@ Agents fail on prompts for a small number of reasons, and none of them are word 
 
 Structure beats vocabulary. Do not spend effort on synonyms, politeness or "magic words". Spend it on the six points above.
 
+This skill runs in Claude Code (`/refine ...`) and in Codex (`$refine ...`); the rules are the same. Where this file says `/refine`, read `$refine` in Codex. The project instruction file is CLAUDE.md in Claude Code and AGENTS.md in Codex: read whichever exists. Paths below such as `scripts/` and `references/` are relative to this skill's folder.
+
 ## Procedure
 
-1. **Read what you already have.** Check the conversation, open files, the working directory and CLAUDE.md before asking anything. Most "missing" context is already available. Never ask the user for something you can look up. For a vague request ("fix the bug", "make the figure better"), research before writing: recent errors in the conversation, failing tests, recent changes, the files the request most likely means. When that search spans many files or the web, hand it to a search subagent with the conversation details it cannot see (paths, error text, prior decisions) and keep only its conclusions.
+1. **Read what you already have.** Check the conversation, open files, the working directory and CLAUDE.md or AGENTS.md before asking anything. Most "missing" context is already available. Never ask the user for something you can look up. For a vague request ("fix the bug", "make the figure better"), research before writing: recent errors in the conversation, failing tests, recent changes, the files the request most likely means. When that search spans many files or the web, hand it to a search subagent, if the agent has one, with the conversation details it cannot see (paths, error text, prior decisions) and keep only its conclusions.
 2. **Triage.** Pick one path before writing anything:
 
    | The request is... | Do this |
@@ -194,29 +196,29 @@ The refine template is only as good as its knowledge of how this user actually p
 
 ### Hard rule
 
-Learn mode proposes. It never applies. CLAUDE.md, skills, settings and memory change only after the user answers which proposals to apply ("apply 1, 3, 5"). An agent that rewrites its own instructions unsupervised drifts, and the user cannot see the drift until it has cost them. Keep this rule even if the user says "just apply everything" on the first run: show the list once, then apply on their word.
+Learn mode proposes. It never applies. CLAUDE.md or AGENTS.md, skills, settings and memory change only after the user answers which proposals to apply ("apply 1, 3, 5"). An agent that rewrites its own instructions unsupervised drifts, and the user cannot see the drift until it has cost them. Keep this rule even if the user says "just apply everything" on the first run: show the list once, then apply on their word.
 
 ### Procedure
 
-1. **Extract.** Run the bundled script. It reads `~/.claude/projects/*/*.jsonl`, keeps only human-typed prompts, drops tool results, system text, skill bodies and compaction summaries, replaces pasted blocks with a length marker, redacts anything that looks like a credential, and records per-prompt signals.
+1. **Extract.** Run the bundled script. With `--source claude` (default) it reads Claude Code transcripts (`~/.claude/projects/*/*.jsonl`); with `--source codex`, Codex rollouts (`~/.codex/sessions/**/rollout-*.jsonl`); `--source all` reads both. Pick the agent you are running in unless the user asks for both. It keeps only human-typed prompts, drops tool results, system text, skill bodies and compaction summaries, replaces pasted blocks with a length marker, redacts anything that looks like a credential, and records per-prompt signals.
    ```
-   python3 -I ~/.claude/skills/refine/scripts/extract_prompts.py \
-     --out <scratchpad>/prompts.md --state ~/.claude/reports/refine-state.json [--since 7d]
+   python3 -I <this skill's folder>/scripts/extract_prompts.py --source claude|codex|all \
+     --out <scratch folder>/prompts.md --state <reports>/refine-state.json [--since 7d]
    ```
-   With `--state` and no `--since`, it analyzes only prompts newer than the previous run and appends this run's numbers to the state file so trends are visible. Transcripts are read, never written.
+   `<reports>` is `~/.claude/reports` in Claude Code and `~/.codex/reports` in Codex. Codex session ids start with `x`. With `--state` and no `--since`, it analyzes only prompts newer than the previous run and appends this run's numbers to the state file so trends are visible. Transcripts are read, never written.
 
-2. **Read the output** in full. It is a numbers block followed by one line per prompt with flags: IMG (screenshot with no text), PATH (contains a file path), ASKED (Claude asked a structured question), CORR-NEXT (the next prompt looks like a correction), RUN-NEXT (the next prompt was a bare approval like "run it": an approval round that may have been avoidable), STOPPED (the turn was cut off by the safety classifier), agents=N, skills=.... Slash-command prompts appear as `/name args`; `/refine` prompts are the most useful ones to read, since they show what the user thought needed sharpening. Read the prompts themselves, not just the numbers. The numbers tell you where to look; the prompts tell you what happened.
+2. **Read the output** in full. It is a numbers block followed by one line per prompt with flags: IMG (screenshot with no text), PATH (contains a file path), ASKED (the agent asked a structured question), CORR-NEXT (the next prompt looks like a correction), RUN-NEXT (the next prompt was a bare approval like "run it": an approval round that may have been avoidable), STOPPED (the turn was cut off by the safety classifier), agents=N, skills=.... Slash-command prompts appear as `/name args` (Codex: `$name args`); refine prompts are the most useful ones to read, since they show what the user thought needed sharpening. Read the prompts themselves, not just the numbers. The numbers tell you where to look; the prompts tell you what happened.
 
 3. **Diagnose.** Look for, in this order of value:
    - Short prompts followed by many tool calls: missing anchors or done-criterion. Quote them.
    - Image-only prompts: the user is pointing at something without saying what. Count them and find one case where a sentence was added and it went well, to use as the positive example.
    - The same multi-step procedure done three or more times: candidate skill. Name the steps.
-   - The same instruction appearing in three or more prompts: candidate CLAUDE.md line.
-   - Compactions: did a project CLAUDE.md exist to catch the fall? If not, that is the first proposal.
-   - Corrections and "ENDS?" turns: where did Claude misunderstand, and what was missing from the prompt that would have prevented it?
+   - The same instruction appearing in three or more prompts: candidate CLAUDE.md or AGENTS.md line.
+   - Compactions: did a project CLAUDE.md or AGENTS.md exist to catch the fall? If not, that is the first proposal.
+   - Corrections and "ENDS?" turns: where did the agent misunderstand, and what was missing from the prompt that would have prevented it?
    - Things that worked: prompts with paths, exact identifiers, or a pasted acceptance criterion. Say so. The user needs to know what to keep doing, not only what to change.
 
-4. **Write the report** to `~/.claude/reports/<date>-prompting-review.md`. Structure: numbers (with the previous run's numbers beside them when a state file exists), 5 to 10 quoted prompts with diagnosis and cost, what already works, then a numbered proposal list. Each proposal names the exact file and shows the text to add or change. At most ten proposals; more than that and nothing gets reviewed.
+4. **Write the report** to `<reports>/<date>-prompting-review.md`. Structure: numbers (with the previous run's numbers beside them when a state file exists), 5 to 10 quoted prompts with diagnosis and cost, what already works, then a numbered proposal list. Each proposal names the exact file and shows the text to add or change. At most ten proposals; more than that and nothing gets reviewed.
 
 5. **Show the proposal list** in the conversation and stop. Wait for "apply N, M". Apply only those. Then update `references/prompt-patterns.md` if a new pattern emerged that generalizes beyond this user.
 
@@ -234,4 +236,4 @@ When the triage picks this path, `references/llm-prompts.md` holds the procedure
 
 ## For other agents
 
-This skill is written for Claude Code but the template and `references/prompt-patterns.md` are agent-agnostic. The refined prompt in the code block can be pasted into any coding agent or chat model. Anyone copying this skill elsewhere needs this file, the references folder, and the scripts folder. The extractor assumes the Claude Code transcript format; for another agent, replace `scripts/extract_prompts.py` with one that yields the same per-prompt columns and the rest of learn mode works unchanged.
+This skill runs as is in Claude Code (`~/.claude/skills/refine/`) and Codex (`~/.codex/skills/refine/`); the template and `references/prompt-patterns.md` are agent-agnostic, and the refined prompt in the code block can be pasted into any coding agent or chat model. Copy the whole folder: this file, `references/`, `scripts/` and `agents/`. The extractor reads Claude Code and Codex transcripts; for another agent, add a reader to `scripts/extract_prompts.py` that yields the same records and the rest of learn mode works unchanged.
